@@ -31,6 +31,9 @@ New features
 Bug fixes
 ~~~~~~~~~
 
+- :doc:`plugins/lyrics`: Avoid ``HTTP 403`` errors from the ``tekstowo`` source
+  during import by not sending the beets user-agent, which the site blocks.
+  :bug:`5998`
 - :doc:`plugins/lyrics`: Add rate limiting and exponential backoff to HTTP
   requests to prevent ``429 Too Many Requests`` errors from lyrics sources
   during bulk imports. :bug:`6728`
