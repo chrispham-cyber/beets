@@ -581,6 +581,23 @@ class TestTekstowoLyrics(LyricsBackendTest):
         assert bool(backend.scrape(lyrics_html)) == expecting_lyrics
 
 
+class TestTekstowoUserAgent(LyricsPluginMixin):
+    @pytest.fixture
+    def backend_name(self):
+        return "tekstowo"
+
+    def test_request_omits_beets_user_agent(self, requests_mock, lyrics_plugin):
+        """Tekstowo bans the beets user-agent (HTTP 403), so its requests must
+        send an empty one. See https://github.com/beetbox/beets/issues/5998.
+        """
+        requests_mock.get(re.compile(r"tekstowo\.pl"), text="<html></html>")
+
+        lyrics_plugin.get_lyrics("Artist", "Title", "", 0.0)
+
+        assert requests_mock.called
+        assert requests_mock.last_request.headers["User-Agent"] == ""
+
+
 LYRICS_DURATION = 950
 
 
